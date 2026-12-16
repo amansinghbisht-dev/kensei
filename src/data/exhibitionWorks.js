@@ -1,149 +1,161 @@
 /**
- * Exhibition 6-title lineup & single batched AniList GraphQL fetcher
+ * Mainstream Anime Fandom Exhibition Lineup & batched AniList GraphQL fetcher
  * with localStorage caching and verified offline fallback.
  */
 
 export const EXHIBITION_WORKS_FALLBACK = [
   {
-    id: 47,
-    slug: "akira",
+    id: 101922,
+    slug: "demon-slayer",
     chapter: "01",
-    titleEnglish: "AKIRA",
-    titleNative: "アキラ",
-    year: 1988,
-    format: "MOVIE",
-    episodes: 1,
-    studio: "Tokyo Movie Shinsha",
-    director: "Katsuhiro Otomo",
-    medium: "35mm Cel / Theatrical",
-    genres: ["Action", "Psychological", "Sci-Fi"],
-    accent: "#e45d50",
-    curatorialNote:
-      "Hand-painted Neo-Tokyo megastructures lit by 327 distinct cel colors and kinetic light trails.",
+    shortLabel: "Demon Slayer",
+    titleEnglish: "Demon Slayer: Kimetsu no Yaiba",
+    titleNative: "鬼滅の刃",
+    year: 2019,
+    format: "TV",
+    episodes: 26,
+    studio: "ufotable",
+    director: "Haruo Sotozaki",
+    arcTagline: "Hinokami Kagura // Infinity Castle",
+    quote: "Set your heart ablaze — ufotable’s digital compositing and hand-painted flame choreography.",
+    accent: "#f59e6c",
+    glow: "rgba(245, 158, 108, 0.34)",
+    typeClass: "type-serif-epic",
+    shaderVariant: 0,
     bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/47-fof8HqtNDtvx.jpg",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg",
     coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx47-4CR68arv452h.jpg",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
   },
   {
-    id: 30,
-    slug: "evangelion",
+    id: 16498,
+    slug: "attack-on-titan",
     chapter: "02",
-    titleEnglish: "Neon Genesis Evangelion",
-    titleNative: "新世紀エヴァンゲリオン",
-    year: 1995,
+    shortLabel: "Attack on Titan",
+    titleEnglish: "Attack on Titan",
+    titleNative: "進撃の巨人",
+    year: 2013,
     format: "TV",
-    episodes: 26,
-    studio: "GAINAX",
-    director: "Hideaki Anno",
-    medium: "16mm Broadcast / Archival",
-    genres: ["Drama", "Mecha", "Psychological"],
-    accent: "#f17843",
-    curatorialNote:
-      "Stark Matisse-inspired typography, brutalist NERV telemetry, and psychological stillness.",
+    episodes: 25,
+    studio: "WIT STUDIO",
+    director: "Tetsuro Araki",
+    arcTagline: "Paradis Walls // The Rumbling",
+    quote: "Dedicate your hearts — monumental vertical camera rigs sweeping across besieged skylines.",
+    accent: "#f1a143",
+    glow: "rgba(241, 161, 67, 0.34)",
+    typeClass: "type-monumental",
+    shaderVariant: 1,
     bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/30-gEMoHHIqxDgN.jpg",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/16498-8jpFCOcDmneX.jpg",
     coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx30-AI1zr74Dh4ye.jpg",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
   },
   {
-    id: 1,
-    slug: "cowboy-bebop",
+    id: 113415,
+    slug: "jujutsu-kaisen",
     chapter: "03",
-    titleEnglish: "Cowboy Bebop",
-    titleNative: "カウボーイビバップ",
-    year: 1998,
+    shortLabel: "Jujutsu Kaisen",
+    titleEnglish: "JUJUTSU KAISEN",
+    titleNative: "呪術廻戦",
+    year: 2020,
     format: "TV",
-    episodes: 26,
-    studio: "Sunrise",
-    director: "Shinichiro Watanabe",
-    medium: "Analog Film Noir / Jazz",
-    genres: ["Action", "Drama", "Sci-Fi"],
-    accent: "#f16b50",
-    curatorialNote:
-      "Weightless frontier silhouettes drifting between analog film grain and Yoko Kanno's brass.",
+    episodes: 24,
+    studio: "MAPPA",
+    director: "Sunghoo Park",
+    arcTagline: "Domain Expansion // Shibuya Incident",
+    quote: "Throughout Heaven and Earth — fluid hand-to-hand sakuga erupting inside cursed Shibuya neon.",
+    accent: "#ef4747",
+    glow: "rgba(239, 71, 71, 0.36)",
+    typeClass: "type-avant",
+    shaderVariant: 2,
     bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1-OquNCNB6srGe.jpg",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg",
     coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1-GCsPm7waJ4kS.png",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
   },
   {
-    id: 43,
-    slug: "ghost-in-the-shell",
+    id: 151807,
+    slug: "solo-leveling",
     chapter: "04",
-    titleEnglish: "Ghost in the Shell",
-    titleNative: "攻殻機動隊",
-    year: 1995,
-    format: "MOVIE",
-    episodes: 1,
-    studio: "Production I.G",
-    director: "Mamoru Oshii",
-    medium: "35mm Cel & Digital Compositing",
-    genres: ["Action", "Psychological", "Sci-Fi"],
-    accent: "#4aa3a1",
-    curatorialNote:
-      "Rain-soaked Hong Kong alleyways dissolving into emerald phosphor and quiet existential drift.",
-    bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/43-uDbk1jrG9yod.jpg",
-    coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx43-Y6EjeEMM14dj.png",
-  },
-  {
-    id: 120377,
-    slug: "edgerunners",
-    chapter: "05",
-    titleEnglish: "Cyberpunk: Edgerunners",
-    titleNative: "サイバーパンク エッジランナーズ",
-    year: 2022,
-    format: "ONA",
-    episodes: 10,
-    studio: "TRIGGER",
-    director: "Hiroyuki Imaishi",
-    medium: "Digital Cel / High-Chroma",
-    genres: ["Action", "Drama", "Sci-Fi"],
-    accent: "#78f150",
-    curatorialNote:
-      "High-voltage velocity and calligraphic squash-and-stretch colliding with Night City skyline gloom.",
-    bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/120377-c15oLS8CA31s.jpg",
-    coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx120377-ayZPoxiWt4Li.jpg",
-  },
-  {
-    id: 154587,
-    slug: "frieren",
-    chapter: "06",
-    titleEnglish: "Frieren: Beyond Journey’s End",
-    titleNative: "葬送のフリーレン",
-    year: 2023,
+    shortLabel: "Solo Leveling",
+    titleEnglish: "Solo Leveling",
+    titleNative: "俺だけレベルアップな件",
+    year: 2024,
     format: "TV",
-    episodes: 28,
-    studio: "MADHOUSE",
-    director: "Keiichiro Saito",
-    medium: "Digital Watercolor / Pastoral",
-    genres: ["Adventure", "Drama", "Fantasy"],
-    accent: "#bbf1a1",
-    curatorialNote:
-      "Measured tempo and wide-horizon pastoral stillness capturing centuries compressed into memory.",
+    episodes: 12,
+    studio: "A-1 Pictures",
+    director: "Shunsuke Nakashige",
+    arcTagline: "Arise // Shadow Monarch Awakening",
+    quote: "Arise — razor-sharp cyan mana trails and relentless single-cut dungeon boss choreography.",
+    accent: "#35bbf1",
+    glow: "rgba(53, 187, 241, 0.36)",
+    typeClass: "type-system",
+    shaderVariant: 3,
     bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/154587-ivXNJ23SM1xB.jpg",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg",
     coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
+  },
+  {
+    id: 21,
+    slug: "one-piece",
+    chapter: "05",
+    shortLabel: "One Piece",
+    titleEnglish: "ONE PIECE",
+    titleNative: "ワンピース",
+    year: 1999,
+    format: "TV",
+    episodes: null,
+    studio: "Toei Animation",
+    director: "Konosuke Uda",
+    arcTagline: "Drums of Liberation // New World",
+    quote: "Charting the Grand Line — wild line-boil expressiveness, radiant gold horizons, and myth-making.",
+    accent: "#f5a623",
+    glow: "rgba(245, 166, 35, 0.36)",
+    typeClass: "type-serif-epic",
+    shaderVariant: 4,
+    bannerImage:
+      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg",
+    coverImage:
+      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg",
+  },
+  {
+    id: 127230,
+    slug: "chainsaw-man",
+    chapter: "06",
+    shortLabel: "Chainsaw Man",
+    titleEnglish: "Chainsaw Man",
+    titleNative: "チェンソーマン",
+    year: 2022,
+    format: "TV",
+    episodes: 12,
+    studio: "MAPPA",
+    director: "Ryu Nakayama",
+    arcTagline: "Tokyo Special Division 4 // Ripcord",
+    quote: "Rev the ripcord — 35mm live-action cinema framing colliding with visceral devil carnage.",
+    accent: "#ff4838",
+    glow: "rgba(255, 72, 56, 0.38)",
+    typeClass: "type-avant",
+    shaderVariant: 5,
+    bannerImage:
+      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/127230-o8IRwCGVr9KW.jpg",
+    coverImage:
+      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-DdP4vAdssLoz.png",
   },
 ];
 
 const ANILIST_ENDPOINT = "https://graphql.anilist.co";
-const CACHE_KEY = "kurokawa_exhibition_anilist_v2";
+const CACHE_KEY = "kensei_exhibition_mainstream_v1";
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
 
 const BATCH_QUERY = `
-query ExhibitionLineup {
-  akira: Media(id: 47, type: ANIME) { ...ExhibitionFields }
-  evangelion: Media(id: 30, type: ANIME) { ...ExhibitionFields }
-  bebop: Media(id: 1, type: ANIME) { ...ExhibitionFields }
-  gits: Media(id: 43, type: ANIME) { ...ExhibitionFields }
-  edgerunners: Media(id: 120377, type: ANIME) { ...ExhibitionFields }
-  frieren: Media(id: 154587, type: ANIME) { ...ExhibitionFields }
+query MainstreamExhibition {
+  demonslayer: Media(id: 101922, type: ANIME) { ...ExhibitionFields }
+  aot: Media(id: 16498, type: ANIME) { ...ExhibitionFields }
+  jjk: Media(id: 113415, type: ANIME) { ...ExhibitionFields }
+  sololeveling: Media(id: 151807, type: ANIME) { ...ExhibitionFields }
+  onepiece: Media(id: 21, type: ANIME) { ...ExhibitionFields }
+  chainsawman: Media(id: 127230, type: ANIME) { ...ExhibitionFields }
 }
 
 fragment ExhibitionFields on Media {
@@ -162,7 +174,6 @@ fragment ExhibitionFields on Media {
     large
     color
   }
-  genres
   studios(isMain: true) {
     nodes {
       name
@@ -178,7 +189,9 @@ function sanitizeAccentHex(hex, fallbackHex) {
   const b = parseInt(hex.slice(5, 7), 16) / 255;
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
-  if (max === min) return fallbackHex;
+  const l = (max + min) / 2;
+  // Keep accents vivid and bright enough for dark stage highlights
+  if (l < 0.42 || max === min) return fallbackHex;
   const d = max - min;
   let h = 0;
   if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
@@ -189,57 +202,56 @@ function sanitizeAccentHex(hex, fallbackHex) {
   return hex;
 }
 
+function hexToGlow(hex, fallbackGlow) {
+  if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return fallbackGlow;
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, 0.36)`;
+}
+
 export function buildArchivalPlateSvg(work) {
-  const accent = work?.accent || "#d94126";
-  const nativeTitle = work?.titleNative || "間";
-  const engTitle = work?.titleEnglish || "EXHIBITION";
+  const accent = work?.accent || "#f59e6c";
+  const nativeTitle = work?.titleNative || "アニメ";
+  const engTitle = work?.titleEnglish || "ANIME EXHIBITION";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
     <defs>
-      <radialGradient id="g1" cx="72%" cy="35%" r="65%">
-        <stop offset="0%" stop-color="${accent}" stop-opacity="0.32"/>
-        <stop offset="55%" stop-color="#14171d" stop-opacity="0.9"/>
-        <stop offset="100%" stop-color="#0a0b0d" stop-opacity="1"/>
+      <radialGradient id="g1" cx="70%" cy="38%" r="65%">
+        <stop offset="0%" stop-color="${accent}" stop-opacity="0.45"/>
+        <stop offset="55%" stop-color="#171920" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="#08090c" stop-opacity="1"/>
       </radialGradient>
-      <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
-        <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(242,239,233,0.05)" stroke-width="1"/>
-      </pattern>
     </defs>
-    <rect width="1600" height="900" fill="#0a0b0d"/>
+    <rect width="1600" height="900" fill="#08090c"/>
     <rect width="1600" height="900" fill="url(#g1)"/>
-    <rect width="1600" height="900" fill="url(#grid)"/>
-    <circle cx="1140" cy="340" r="240" fill="none" stroke="${accent}" stroke-opacity="0.28" stroke-width="1.5"/>
-    <circle cx="1140" cy="340" r="340" fill="none" stroke="rgba(242,239,233,0.12)" stroke-width="1"/>
-    <text x="1140" y="370" text-anchor="middle" font-family="serif" font-size="112" fill="rgba(242,239,233,0.14)">${nativeTitle}</text>
-    <text x="120" y="790" font-family="monospace" font-size="18" letter-spacing="6" fill="rgba(242,239,233,0.35)">ARCHIVAL PLATE // ${engTitle.toUpperCase()}</text>
+    <circle cx="1120" cy="360" r="240" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="1120" y="395" text-anchor="middle" font-family="serif" font-size="112" fill="rgba(247,245,240,0.2)">${nativeTitle}</text>
+    <text x="120" y="790" font-family="monospace" font-size="20" letter-spacing="6" fill="rgba(247,245,240,0.45)">${engTitle.toUpperCase()}</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
 function normalizeNativeTitle(remoteNative, fallbackNative) {
-  if (!remoteNative) return fallbackNative;
-  if (/^[A-Za-z0-9\s:/-]+$/.test(remoteNative)) return fallbackNative;
-  if (remoteNative.includes("/")) {
-    const jpPart = remoteNative.split("/").pop()?.trim();
-    return jpPart || fallbackNative;
-  }
+  if (!remoteNative || /^[A-Za-z0-9\s:/-]+$/.test(remoteNative)) return fallbackNative;
   return remoteNative;
 }
 
 function mergeAniListPayload(data) {
-  const aliases = ["akira", "evangelion", "bebop", "gits", "edgerunners", "frieren"];
+  const aliases = ["demonslayer", "aot", "jjk", "sololeveling", "onepiece", "chainsawman"];
   return EXHIBITION_WORKS_FALLBACK.map((base, idx) => {
     const remote = data?.[aliases[idx]];
     if (!remote) return base;
+    const accent = sanitizeAccentHex(remote.coverImage?.color, base.accent);
     return {
       ...base,
       titleEnglish: remote.title?.english || remote.title?.romaji || base.titleEnglish,
       titleNative: normalizeNativeTitle(remote.title?.native, base.titleNative),
       year: remote.seasonYear || base.year,
       format: remote.format || base.format,
-      episodes: remote.episodes || base.episodes,
-      genres: remote.genres?.length ? remote.genres : base.genres,
+      episodes: remote.episodes ?? base.episodes,
       studio: remote.studios?.nodes?.[0]?.name || base.studio,
-      accent: sanitizeAccentHex(remote.coverImage?.color, base.accent),
+      accent,
+      glow: hexToGlow(accent, base.glow),
       bannerImage: remote.bannerImage || remote.coverImage?.extraLarge || base.bannerImage,
       coverImage: remote.coverImage?.extraLarge || remote.coverImage?.large || base.coverImage,
     };
@@ -256,7 +268,7 @@ export async function fetchExhibitionWorks(signal) {
       }
     }
   } catch {
-    // Ignore storage access failures
+    // Ignore storage errors
   }
 
   try {

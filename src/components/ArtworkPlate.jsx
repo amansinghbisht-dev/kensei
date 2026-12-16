@@ -1,17 +1,27 @@
 import { useEffect, useState } from "react";
 import { buildArchivalPlateSvg } from "../data/exhibitionWorks";
 
-export default function ArtworkPlate({ work, className = "", eager = false }) {
-  const [src, setSrc] = useState(work?.bannerImage || buildArchivalPlateSvg(work));
+export default function ArtworkPlate({
+  work,
+  variant = "banner",
+  className = "",
+  eager = false,
+}) {
+  const primary =
+    variant === "cover"
+      ? work?.coverImage || work?.bannerImage
+      : work?.bannerImage || work?.coverImage;
+
+  const [src, setSrc] = useState(primary || buildArchivalPlateSvg(work));
 
   useEffect(() => {
-    setSrc(work?.bannerImage || buildArchivalPlateSvg(work));
-  }, [work]);
+    setSrc(primary || buildArchivalPlateSvg(work));
+  }, [primary, work]);
 
   const handleError = () => {
-    const cover = work?.coverImage;
-    if (cover && src !== cover && !src.startsWith("data:image/svg")) {
-      setSrc(cover);
+    const alternate = variant === "cover" ? work?.bannerImage : work?.coverImage;
+    if (alternate && src !== alternate && !src.startsWith("data:image/svg")) {
+      setSrc(alternate);
       return;
     }
     const fallbackSvg = buildArchivalPlateSvg(work);
@@ -23,7 +33,7 @@ export default function ArtworkPlate({ work, className = "", eager = false }) {
   return (
     <img
       src={src}
-      alt={`${work?.titleEnglish || "Anime artwork"} — ${work?.titleNative || ""}`}
+      alt={`${work?.titleEnglish || "Anime key visual"} (${work?.titleNative || ""})`}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       onError={handleError}

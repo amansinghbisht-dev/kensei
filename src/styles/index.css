@@ -1,17 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0a0b0d;
-  --surface: #121418;
-  --surface-elevated: #181b21;
-  --text: #f2efe9;
-  --muted: #938f88;
-  --accent: #d94126;
-  --border: rgba(242, 239, 233, 0.14);
+  --bg: #08090c;
+  --surface: #111318;
+  --text: #f7f5f0;
+  --muted: #b3aea6;
+  --accent: #f59e6c;
+  --border: rgba(247, 245, 240, 0.16);
 
-  --font-display: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
-  --font-jp: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-jp: "Shippori Mincho", "Hiragino Mincho ProN", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -27,10 +25,6 @@ body {
   overflow-x: hidden;
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
 .font-jp {
   font-family: var(--font-jp);
 }
@@ -39,18 +33,39 @@ body {
   font-family: var(--font-mono);
 }
 
-.vertical-jp {
-  writing-mode: vertical-rl;
-  text-orientation: upright;
+/* Per-world dynamic typography voices */
+.type-serif-epic {
+  font-family: "Cormorant Garamond", "Shippori Mincho", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
-/* Tactile button response per emil-design-eng */
+.type-monumental {
+  font-family: "Bebas Neue", "Space Grotesk", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.type-avant {
+  font-family: "Syne", "Space Grotesk", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.type-system {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Tactile button press per emil-design-eng */
 .btn-tactile {
   transition:
     transform 160ms var(--ease-out),
     background-color 200ms var(--ease-out),
     border-color 200ms var(--ease-out),
-    color 200ms var(--ease-out);
+    color 200ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
 }
 
 .btn-tactile:active {
@@ -58,20 +73,12 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .plate-zoom {
+  .keyart-zoom {
     transition: transform 420ms var(--ease-out);
   }
-  .plate-frame:hover .plate-zoom {
-    transform: scale(1.025);
+  .keyart-frame:hover .keyart-zoom {
+    transform: scale(1.03);
   }
-}
-
-/* Film grain CSS fallback when WebGL is disabled or reduced motion is active */
-.washi-fallback {
-  background-image:
-    radial-gradient(circle at 22% 28%, rgba(217, 65, 38, 0.12), transparent 52%),
-    radial-gradient(circle at 78% 72%, rgba(242, 239, 233, 0.06), transparent 55%),
-    linear-gradient(180deg, #0a0b0d 0%, #111318 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

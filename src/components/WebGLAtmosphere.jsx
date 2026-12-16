@@ -17,7 +17,7 @@ const FRAGMENT_SHADER = `
   uniform vec2 uResolution;
   uniform vec2 uPointer;
   uniform vec3 uAccent;
-  uniform int uMode;
+  uniform float uVariant;
 
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -34,79 +34,68 @@ const FRAGMENT_SHADER = `
     );
   }
 
-  float fbm(vec2 p) {
-    float v = 0.0;
-    float a = 0.5;
-    for (int i = 0; i < 4; i++) {
-      v += a * noise(p);
-      p *= 2.02;
-      a *= 0.5;
-    }
-    return v;
+  // Soft glowing drifting embers / spirit particles
+  float particleLayer(vec2 uv, float scale, vec2 drift, float seed) {
+    vec2 p = uv * scale + drift;
+    vec2 id = floor(p);
+    vec2 f = fract(p) - 0.5;
+    float h = hash(id + seed);
+    if (h < 0.72) return 0.0;
+    vec2 offset = vec2(hash(id * 1.7 + seed) - 0.5, hash(id * 2.3 + seed) - 0.5) * 0.65;
+    float d = length(f - offset);
+    float pulse = 0.65 + 0.35 * sin(uTime * 1.6 + h * 12.0);
+    return smoothstep(0.14, 0.0, d) * pulse * (h - 0.7) * 3.0;
   }
 
   void main() {
-    vec2 uv = vUv;
     float aspect = uResolution.x / max(uResolution.y, 1.0);
-    vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+    vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
     vec2 ptr = (uPointer - 0.5) * vec2(aspect, 1.0);
-    float dist = length(p - ptr);
 
-    vec3 base = vec3(0.039, 0.043, 0.051);
-    vec3 ink = vec3(0.11, 0.12, 0.145);
-    float grain = (hash(uv * uResolution * 0.45 + fract(uTime * 0.37)) - 0.5) * 0.038;
+    float ptrGlow = exp(-length(p - ptr) * 2.4) * 0.24;
 
-    if (uMode == 0) {
-      // Blueprint A: Suminagashi ink flow & calm negative space
-      float t = uTime * 0.14;
-      float q = fbm(p * 1.45 + vec2(t * 0.35, -t * 0.25));
-      float r = fbm(p * 2.1 + q * 1.35 + (ptr * 0.25));
-      float vein = smoothstep(0.42, 0.78, r);
-      float sealGlow = exp(-dist * 2.6) * 0.14;
-      vec3 col = mix(base, ink, vein * 0.85);
-      col += uAccent * (sealGlow + smoothstep(0.68, 0.92, r) * 0.09);
-      col += grain * 0.8;
-      gl_FragColor = vec4(col, 1.0);
-      return;
-    }
+    // Direction shifts subtly per world variant (rising embers, horizontal wind, surging aura)
+    float speed = 0.28 + mod(uVariant, 3.0) * 0.08;
+    vec2 flowA = vec2(sin(uTime * 0.2) * 0.35, -uTime * speed);
+    vec2 flowB = vec2(-uTime * (speed * 0.45), -uTime * (speed * 0.7));
 
-    if (uMode == 1) {
-      // Blueprint B: Brutalist cel telemetry & scanline atmosphere
-      float t = uTime * 0.22;
-      float scan = sin(uv.y * uResolution.y * 0.42) * 0.014;
-      float field = fbm(vec2(p.x * 3.0 + t * 0.2, p.y * 1.5 - t * 0.15));
-      float gridX = smoothstep(0.985, 1.0, cos(p.x * 16.0));
-      float pulse = exp(-abs(p.y - ptr.y) * 9.0) * 0.12;
-      vec3 col = mix(base, ink * 1.15, field * 0.55);
-      col += uAccent * (pulse + gridX * 0.07);
-      col += scan + grain * 1.15;
-      gl_FragColor = vec4(col, 1.0);
-      return;
-    }
+    float sparks = particleLayer(p, 7.5, flowA, 11.0 + uVariant);
+    sparks += particleLayer(p, 13.0, flowB, 47.0 + uVariant) * 0.65;
 
-    // Blueprint C: Anamorphic cinema horizon & lens drift
-    float t = uTime * 0.18;
-    float flare = exp(-abs(p.y + 0.06 - ptr.y * 0.18) * 5.2);
-    float mist = fbm(p * 1.8 + vec2(-t * 0.4, t * 0.12));
-    vec3 col = mix(base, ink * 1.25, mist * 0.65);
-    col += uAccent * (flare * 0.18 + exp(-dist * 2.1) * 0.11);
-    col += grain * 0.9;
-    gl_FragColor = vec4(col, 1.0);
+    // Subtle atmospheric ribbon wave
+    float wave = noise(p * 2.4 + vec2(uTime * 0.14, -uTime * 0.09));
+    float aura = smoothstep(0.55, 0.92, wave) * 0.14;
+
+    float intensity = clamp(sparks * 0.62 + ptrGlow + aura, 0.0, 0.78);
+    vec3 col = uAccent * intensity;
+
+    gl_FragColor = vec4(col, intensity);
   }
 `;
 
-function hexToRgbArray(hex) {
-  if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return [0.85, 0.255, 0.149];
-  return [
+function hexToRgbVec(hex) {
+  if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return new THREE.Vector3(0.96, 0.62, 0.42);
+  return new THREE.Vector3(
     parseInt(hex.slice(1, 3), 16) / 255,
     parseInt(hex.slice(3, 5), 16) / 255,
-    parseInt(hex.slice(5, 7), 16) / 255,
-  ];
+    parseInt(hex.slice(5, 7), 16) / 255
+  );
 }
 
-export default function WebGLAtmosphere({ mode = "ink", accentHex = "#d94126", reducedMotion = false }) {
+export default function WebGLAtmosphere({
+  accentHex = "#f59e6c",
+  variant = 0,
+  reducedMotion = false,
+}) {
   const hostRef = useRef(null);
+  const targetAccentRef = useRef(hexToRgbVec(accentHex));
+  const variantRef = useRef(variant);
   const [webglFailed, setWebglFailed] = useState(false);
+
+  useEffect(() => {
+    targetAccentRef.current = hexToRgbVec(accentHex);
+    variantRef.current = variant;
+  }, [accentHex, variant]);
 
   useEffect(() => {
     if (reducedMotion) return undefined;
@@ -114,21 +103,9 @@ export default function WebGLAtmosphere({ mode = "ink", accentHex = "#d94126", r
     if (!container) return undefined;
 
     let renderer;
-    let scene;
-    let camera;
-    let geometry;
-    let material;
-    let mesh;
-    let rafId = 0;
-    let isVisible = true;
-    let disposed = false;
-
-    const modeInt = mode === "ink" ? 0 : mode === "grain" ? 1 : 2;
-    const [r, g, b] = hexToRgbArray(accentHex);
-
     try {
       renderer = new THREE.WebGLRenderer({
-        alpha: false,
+        alpha: true,
         antialias: false,
         powerPreference: "low-power",
         depth: false,
@@ -139,21 +116,28 @@ export default function WebGLAtmosphere({ mode = "ink", accentHex = "#d94126", r
       return undefined;
     }
 
+    let rafId = 0;
+    let isVisible = true;
+    let disposed = false;
+
     const cappedDpr = Math.min(window.devicePixelRatio || 1, 1.5);
     renderer.setPixelRatio(cappedDpr);
-    renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight, false);
+    renderer.setSize(
+      container.clientWidth || window.innerWidth,
+      container.clientHeight || window.innerHeight,
+      false
+    );
 
     const canvas = renderer.domElement;
     canvas.style.width = "100%";
     canvas.style.height = "100%";
     canvas.style.display = "block";
     canvas.setAttribute("aria-hidden", "true");
-    canvas.dataset.blueprintMode = mode;
     container.appendChild(canvas);
 
-    scene = new THREE.Scene();
-    camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    geometry = new THREE.PlaneGeometry(2, 2);
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const geometry = new THREE.PlaneGeometry(2, 2);
 
     const uniforms = {
       uTime: { value: 0 },
@@ -163,23 +147,24 @@ export default function WebGLAtmosphere({ mode = "ink", accentHex = "#d94126", r
           (container.clientHeight || window.innerHeight) * cappedDpr
         ),
       },
-      uPointer: { value: new THREE.Vector2(0.5, 0.5) },
-      uAccent: { value: new THREE.Vector3(r, g, b) },
-      uMode: { value: modeInt },
+      uPointer: { value: new THREE.Vector2(0.65, 0.55) },
+      uAccent: { value: targetAccentRef.current.clone() },
+      uVariant: { value: variantRef.current },
     };
 
-    material = new THREE.ShaderMaterial({
+    const material = new THREE.ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
       uniforms,
+      transparent: true,
       depthWrite: false,
       depthTest: false,
     });
 
-    mesh = new THREE.Mesh(geometry, material);
+    const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    const targetPointer = new THREE.Vector2(0.5, 0.5);
+    const targetPointer = new THREE.Vector2(0.65, 0.55);
     const finePointer =
       window.matchMedia("(pointer: fine)").matches && window.innerWidth >= 1024;
 
@@ -208,8 +193,7 @@ export default function WebGLAtmosphere({ mode = "ink", accentHex = "#d94126", r
     observer.observe(container);
 
     const handleVisibility = () => {
-      if (document.hidden) isVisible = false;
-      else isVisible = true;
+      isVisible = !document.hidden;
     };
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -226,6 +210,8 @@ export default function WebGLAtmosphere({ mode = "ink", accentHex = "#d94126", r
 
       uniforms.uTime.value += dt;
       uniforms.uPointer.value.lerp(targetPointer, 0.06);
+      uniforms.uAccent.value.lerp(targetAccentRef.current, 0.08);
+      uniforms.uVariant.value = variantRef.current;
       renderer.render(scene, camera);
     };
     rafId = requestAnimationFrame(tick);
@@ -250,15 +236,15 @@ export default function WebGLAtmosphere({ mode = "ink", accentHex = "#d94126", r
         container.removeChild(canvas);
       }
     };
-  }, [mode, accentHex, reducedMotion]);
+  }, [reducedMotion]);
 
   if (reducedMotion || webglFailed) {
     return (
       <div
         aria-hidden="true"
-        className="washi-fallback pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         style={{
-          backgroundImage: `radial-gradient(circle at 70% 35%, ${accentHex}22, transparent 55%), linear-gradient(180deg, #0a0b0d 0%, #111318 100%)`,
+          backgroundImage: `radial-gradient(circle at 75% 30%, ${accentHex}29, transparent 52%)`,
         }}
       />
     );
@@ -268,7 +254,7 @@ export default function WebGLAtmosphere({ mode = "ink", accentHex = "#d94126", r
     <div
       ref={hostRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-10 overflow-hidden mix-blend-screen"
     />
   );
 }
