@@ -34,7 +34,7 @@ export default function ArtworkPlate({
     <img
       src={src}
       alt={`${work?.titleEnglish || "Anime key visual"} (${work?.titleNative || ""})`}
-      loading={eager ? "eager" : "lazy"}
+      loading="eager"
       decoding="async"
       onError={handleError}
       className={className}

@@ -81,6 +81,13 @@ body {
   transform: scale(1.02) !important;
 }
 
+/* Subtle film grain overlay (CSS noise pattern, zero network) */
+.film-grain-overlay {
+  background-image: radial-gradient(rgba(247, 245, 240, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.25;
+}
+
 /* Tactile button press & kinetic CTA sweep per emil-design-eng */
 .btn-tactile {
   transition:
@@ -92,7 +99,7 @@ body {
 }
 
 .btn-tactile:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .cta-sweep {
@@ -128,7 +135,7 @@ body {
 }
 
 .cta-sweep:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 .cta-arrow {
@@ -146,8 +153,21 @@ body {
   will-change: transform, width, height;
 }
 
-.poster-perspective {
-  perspective: 1100px;
+/* Slide-over drawer transitions */
+.drawer-panel {
+  transition: transform 360ms var(--ease-drawer);
+}
+
+.drawer-backdrop {
+  transition: opacity 260ms var(--ease-out);
+}
+
+/* Keyboard accessibility focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -18,6 +18,7 @@ const FRAGMENT_SHADER = `
   uniform vec2 uPointer;
   uniform vec3 uAccent;
   uniform float uVariant;
+  uniform float uVelocity;
 
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -50,11 +51,11 @@ const FRAGMENT_SHADER = `
     vec2 id = floor(p);
     vec2 f = fract(p) - 0.5;
     float h = hash(id + seed);
-    if (h < 0.70) return 0.0;
+    if (h < 0.68) return 0.0;
     vec2 offset = vec2(hash(id * 1.9 + seed) - 0.5, hash(id * 2.7 + seed) - 0.5) * 0.65;
     float d = length(f - offset);
     float twinkle = 0.55 + 0.45 * sin(uTime * 2.6 + h * 18.0);
-    return smoothstep(size, 0.0, d) * twinkle * (h - 0.68) * 3.4;
+    return smoothstep(size, 0.0, d) * twinkle * (h - 0.66) * 3.4;
   }
 
   void main() {
@@ -64,53 +65,59 @@ const FRAGMENT_SHADER = `
     float ptrDist = length(p - ptr);
     float ptrGlow = exp(-ptrDist * 2.1) * 0.30;
 
+    // Velocity-reactive subtle vertical warp on scroll
+    float velBoost = clamp(abs(uVelocity) * 0.22, 0.0, 0.35);
+    vec2 pFlow = p + vec2(0.0, uVelocity * 0.04);
+
     float effect = 0.0;
     int mode = int(uVariant + 0.5);
 
     if (mode == 0) {
       // Demon Slayer: Rising Hinokami Kagura flame ribbons & embers
-      float swirl = fbm(vec2(p.x * 2.2 + sin(p.y * 3.0 - uTime * 0.9) * 0.35, p.y * 2.4 - uTime * 0.55));
+      float swirl = fbm(vec2(pFlow.x * 2.2 + sin(pFlow.y * 3.0 - uTime * 0.9) * 0.35, pFlow.y * 2.4 - uTime * 0.55));
       float ribbon = smoothstep(0.46, 0.86, swirl) * 0.42;
-      float embers = sparks(p, 8.0, vec2(sin(uTime * 0.4) * 0.4, -uTime * 0.65), 11.0, 0.14);
-      embers += sparks(p, 15.0, vec2(-uTime * 0.25, -uTime * 1.05), 31.0, 0.12) * 0.75;
-      effect = ribbon + embers * 0.75;
+      float embers = sparks(pFlow, 8.0, vec2(sin(uTime * 0.4) * 0.4, -uTime * 0.65), 11.0, 0.14);
+      embers += sparks(pFlow, 15.0, vec2(-uTime * 0.25, -uTime * 1.05), 31.0, 0.12) * 0.75;
+      effect = ribbon + embers * (0.75 + velBoost);
     } else if (mode == 1) {
       // Attack on Titan: Sweeping Rumbling steam storm & amber shockwave diagonals
-      vec2 rot = vec2(p.x * 0.8 + p.y * 0.6, -p.x * 0.6 + p.y * 0.8);
+      vec2 rot = vec2(pFlow.x * 0.8 + pFlow.y * 0.6, -pFlow.x * 0.6 + pFlow.y * 0.8);
       float storm = fbm(rot * 2.6 + vec2(-uTime * 0.45, uTime * 0.2));
       float ash = sparks(rot, 10.0, vec2(-uTime * 0.85, uTime * 0.25), 19.0, 0.13);
       float flare = smoothstep(0.55, 0.95, storm) * 0.36;
-      effect = flare + ash * 0.7;
+      effect = flare + ash * (0.7 + velBoost);
     } else if (mode == 2) {
       // Jujutsu Kaisen: Concentric Domain Expansion cursed pulse rings
       float ringWave = sin(ptrDist * 16.0 - uTime * 3.2) * 0.5 + 0.5;
       float rings = pow(ringWave, 5.0) * exp(-ptrDist * 1.35) * 0.55;
-      float curse = fbm(p * 3.1 + vec2(uTime * 0.22, -uTime * 0.28));
-      float motes = sparks(p, 11.0, vec2(0.0, -uTime * 0.35), 43.0, 0.15);
-      effect = rings + smoothstep(0.52, 0.92, curse) * 0.26 + motes * 0.65;
+      float curse = fbm(pFlow * 3.1 + vec2(uTime * 0.22, -uTime * 0.28));
+      float motes = sparks(pFlow, 11.0, vec2(0.0, -uTime * 0.35), 43.0, 0.15);
+      effect = rings + smoothstep(0.52, 0.92, curse) * 0.26 + motes * (0.65 + velBoost);
     } else if (mode == 3) {
       // Solo Leveling: Vertical Shadow Monarch cyan mana streaks
-      float streakNoise = noise(vec2(p.x * 18.0, p.y * 1.2 - uTime * 1.6));
+      float streakNoise = noise(vec2(pFlow.x * 18.0, pFlow.y * 1.2 - uTime * 1.6));
       float streaks = pow(streakNoise, 3.2) * 0.48;
-      float arise = sparks(p, 12.0, vec2(0.0, -uTime * 1.25), 67.0, 0.11);
-      effect = streaks + arise * 0.85;
+      float arise = sparks(pFlow, 12.0, vec2(0.0, -uTime * 1.25), 67.0, 0.11);
+      effect = streaks + arise * (0.85 + velBoost);
     } else if (mode == 4) {
       // One Piece: Radiant Gear 5 sunbeams & Grand Line sea mist
-      float angle = atan(p.y - 0.15, p.x - 0.35);
+      float angle = atan(pFlow.y - 0.15, pFlow.x - 0.35);
       float rays = pow(0.5 + 0.5 * sin(angle * 7.0 + uTime * 0.55), 3.0) * 0.28;
-      float mist = fbm(p * 2.2 + vec2(-uTime * 0.35, sin(uTime * 0.4) * 0.15));
-      float goldDust = sparks(p, 9.0, vec2(-uTime * 0.5, -uTime * 0.3), 89.0, 0.14);
-      effect = rays + smoothstep(0.5, 0.9, mist) * 0.24 + goldDust * 0.7;
+      float mist = fbm(pFlow * 2.2 + vec2(-uTime * 0.35, sin(uTime * 0.4) * 0.15));
+      float goldDust = sparks(pFlow, 9.0, vec2(-uTime * 0.5, -uTime * 0.3), 89.0, 0.14);
+      effect = rays + smoothstep(0.5, 0.9, mist) * 0.24 + goldDust * (0.7 + velBoost);
     } else {
       // Chainsaw Man: Kinetic ripcord diagonal slashes & blood-orange sparks
-      vec2 slashUv = vec2(p.x * 0.7 - p.y * 0.7, p.x * 0.7 + p.y * 0.7);
+      vec2 slashUv = vec2(pFlow.x * 0.7 - pFlow.y * 0.7, pFlow.x * 0.7 + pFlow.y * 0.7);
       float slash = pow(0.5 + 0.5 * sin(slashUv.y * 22.0 - uTime * 4.5), 8.0) * 0.26;
-      float chaos = fbm(p * 3.8 + vec2(uTime * 0.5, uTime * 0.35));
+      float chaos = fbm(pFlow * 3.8 + vec2(uTime * 0.5, uTime * 0.35));
       float ripSparks = sparks(slashUv, 13.0, vec2(-uTime * 1.4, 0.0), 103.0, 0.12);
-      effect = slash + smoothstep(0.58, 0.94, chaos) * 0.28 + ripSparks * 0.9;
+      effect = slash + smoothstep(0.58, 0.94, chaos) * 0.28 + ripSparks * (0.9 + velBoost);
     }
 
-    float intensity = clamp(effect + ptrGlow, 0.0, 0.88);
+    // Subtle filmic edge grain
+    float grain = (hash(vUv * uResolution + fract(uTime) * 100.0) - 0.5) * 0.04;
+    float intensity = clamp(effect + ptrGlow + velBoost * 0.12 + grain, 0.0, 0.85);
     vec3 col = uAccent * intensity;
     gl_FragColor = vec4(col, intensity);
   }
@@ -125,9 +132,15 @@ function hexToRgbVec(hex) {
   );
 }
 
+/**
+ * Single shared ambient WebGL canvas for the entire exhibition.
+ * Respects <=1 WebGL context budget, DPR <= 1.5, low-power preference,
+ * IntersectionObserver pausing, and full .dispose() cleanup.
+ */
 export default function WebGLAtmosphere({
   accentHex = "#f59e6c",
   variant = 0,
+  scrollVelocityRef = null,
   reducedMotion = false,
 }) {
   const hostRef = useRef(null);
@@ -193,6 +206,7 @@ export default function WebGLAtmosphere({
       uPointer: { value: new THREE.Vector2(0.68, 0.52) },
       uAccent: { value: targetAccentRef.current.clone() },
       uVariant: { value: variantRef.current },
+      uVelocity: { value: 0 },
     };
 
     const material = new THREE.ShaderMaterial({
@@ -231,7 +245,7 @@ export default function WebGLAtmosphere({
       ([entry]) => {
         isVisible = Boolean(entry?.isIntersecting);
       },
-      { threshold: 0.02 }
+      { threshold: 0.01 }
     );
     observer.observe(container);
 
@@ -253,8 +267,13 @@ export default function WebGLAtmosphere({
 
       uniforms.uTime.value += dt;
       uniforms.uPointer.value.lerp(targetPointer, 0.08);
-      uniforms.uAccent.value.lerp(targetAccentRef.current, 0.1);
+      uniforms.uAccent.value.lerp(targetAccentRef.current, 0.09);
       uniforms.uVariant.value = variantRef.current;
+
+      const rawVel = scrollVelocityRef?.current ?? 0;
+      const clampedVel = Math.max(-2.5, Math.min(2.5, rawVel * 0.04));
+      uniforms.uVelocity.value += (clampedVel - uniforms.uVelocity.value) * 0.12;
+
       renderer.render(scene, camera);
     };
     rafId = requestAnimationFrame(tick);
@@ -279,15 +298,15 @@ export default function WebGLAtmosphere({
         container.removeChild(canvas);
       }
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, scrollVelocityRef]);
 
   if (reducedMotion || webglFailed) {
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+        className="pointer-events-none fixed inset-0 z-10 transition-opacity duration-300"
         style={{
-          backgroundImage: `radial-gradient(circle at 75% 32%, ${accentHex}29, transparent 52%)`,
+          backgroundImage: `radial-gradient(circle at 75% 32%, ${accentHex}24, transparent 54%)`,
         }}
       />
     );
@@ -297,7 +316,7 @@ export default function WebGLAtmosphere({
     <div
       ref={hostRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-10 overflow-hidden mix-blend-screen"
+      className="pointer-events-none fixed inset-0 z-10 overflow-hidden mix-blend-screen"
     />
   );
 }
