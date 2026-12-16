@@ -10,7 +10,7 @@
 [![Three.js](https://img.shields.io/badge/Three.js-GLSL-111318?style=flat&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![GSAP + Lenis](https://img.shields.io/badge/Motion-GSAP%20%2B%20Lenis-111318?style=flat&logo=greensock&logoColor=88CE02)](https://gsap.com/)
 
-[🚀 Live Demo (Deploy Pending)](#quick-start) · [📖 Architecture Highlights](#architecture-highlights) · [🧪 Multi-Viewport QA](#verification--qa)
+[🚀 Live Demo](https://amansinghbisht-dev.github.io/kensei/) · [📖 Architecture Highlights](#architecture-highlights) · [🧪 Multi-Viewport QA](#verification--qa)
 
 ![KENSEI Full-Bleed Portal](./docs/screenshots/hero-jjk-1440.png)
 
