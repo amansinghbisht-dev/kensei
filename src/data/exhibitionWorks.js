@@ -12,20 +12,28 @@ export const EXHIBITION_WORKS_FALLBACK = [
     titleEnglish: "Demon Slayer: Kimetsu no Yaiba",
     titleNative: "鬼滅の刃",
     year: 2019,
+    season: "SPRING",
     format: "TV",
     episodes: 26,
+    averageScore: 84,
+    genres: ["Action", "Adventure", "Drama", "Fantasy", "Supernatural"],
     studio: "ufotable",
     director: "Haruo Sotozaki",
     arcTagline: "Hinokami Kagura // Infinity Castle",
-    quote: "Set your heart ablaze — ufotable’s digital compositing and hand-painted flame choreography.",
+    quote:
+      "Set your heart ablaze — ufotable’s digital compositing and hand-painted flame choreography.",
+    craftNote:
+      "ufotable’s in-house digital photography team merges 3D camera projections with ukiyo-e sumi-ink linework, wrapping hand-drawn sword arcs in dynamic ember particle passes.",
+    keySequence: "Episode 19 · Hinokami Kagura Dance",
+    technicalSpec: "24fps 2D Cel + 3DCG Environment Projection",
+    characters: ["Tanjiro Kamado", "Nezuko Kamado", "Kyojuro Rengoku"],
     accent: "#f59e6c",
     glow: "rgba(245, 158, 108, 0.34)",
     typeClass: "type-serif-epic",
     shaderVariant: 0,
-    bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg",
-    coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg",
+    bannerImage: "/images/anime/demon-slayer-banner.jpg",
+    coverImage: "/images/anime/demon-slayer-cover.jpg",
+    siteUrl: "https://anilist.co/anime/101922",
   },
   {
     id: 16498,
@@ -35,20 +43,28 @@ export const EXHIBITION_WORKS_FALLBACK = [
     titleEnglish: "Attack on Titan",
     titleNative: "進撃の巨人",
     year: 2013,
+    season: "SPRING",
     format: "TV",
     episodes: 25,
+    averageScore: 85,
+    genres: ["Action", "Drama", "Fantasy", "Mystery"],
     studio: "WIT STUDIO",
     director: "Tetsuro Araki",
     arcTagline: "Paradis Walls // The Rumbling",
-    quote: "Dedicate your hearts — monumental vertical camera rigs sweeping across besieged skylines.",
+    quote:
+      "Dedicate your hearts — monumental vertical camera rigs sweeping across besieged skylines.",
+    craftNote:
+      "Signature thick-outline 'makeup' key frames paired with high-velocity 3D Maneuver Gear camera sweeps that race through multi-plane painted European rooftops.",
+    keySequence: "Trost District · Vertical Omni-Directional Pursuit",
+    technicalSpec: "Multi-Plane 3DCG Backgrounds + Bold Rim Lighting",
+    characters: ["Eren Yeager", "Mikasa Ackerman", "Levi Ackerman"],
     accent: "#f1a143",
     glow: "rgba(241, 161, 67, 0.34)",
     typeClass: "type-monumental",
     shaderVariant: 1,
-    bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/16498-8jpFCOcDmneX.jpg",
-    coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+    bannerImage: "/images/anime/attack-on-titan-banner.jpg",
+    coverImage: "/images/anime/attack-on-titan-cover.jpg",
+    siteUrl: "https://anilist.co/anime/16498",
   },
   {
     id: 113415,
@@ -58,20 +74,28 @@ export const EXHIBITION_WORKS_FALLBACK = [
     titleEnglish: "JUJUTSU KAISEN",
     titleNative: "呪術廻戦",
     year: 2020,
+    season: "FALL",
     format: "TV",
     episodes: 24,
+    averageScore: 86,
+    genres: ["Action", "Drama", "Supernatural"],
     studio: "MAPPA",
     director: "Sunghoo Park",
     arcTagline: "Domain Expansion // Shibuya Incident",
-    quote: "Throughout Heaven and Earth — fluid hand-to-hand sakuga erupting inside cursed Shibuya neon.",
+    quote:
+      "Throughout Heaven and Earth — fluid hand-to-hand sakuga erupting inside cursed Shibuya neon.",
+    craftNote:
+      "Loose, kinetic on-ones martial arts choreography colliding with extreme wide-angle lens distortion, harsh neon chromatic contrast, and sudden silence cuts.",
+    keySequence: "Domain Expansion · Unlimited Void",
+    technicalSpec: "Full-Frame Sakuga Cuts + Chromatic Impact Frames",
+    characters: ["Yuji Itadori", "Satoru Gojo", "Megumi Fushiguro"],
     accent: "#ef4747",
     glow: "rgba(239, 71, 71, 0.36)",
     typeClass: "type-avant",
     shaderVariant: 2,
-    bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg",
-    coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+    bannerImage: "/images/anime/jujutsu-kaisen-banner.jpg",
+    coverImage: "/images/anime/jujutsu-kaisen-cover.jpg",
+    siteUrl: "https://anilist.co/anime/113415",
   },
   {
     id: 151807,
@@ -81,20 +105,28 @@ export const EXHIBITION_WORKS_FALLBACK = [
     titleEnglish: "Solo Leveling",
     titleNative: "俺だけレベルアップな件",
     year: 2024,
+    season: "WINTER",
     format: "TV",
     episodes: 12,
+    averageScore: 82,
+    genres: ["Action", "Adventure", "Fantasy"],
     studio: "A-1 Pictures",
     director: "Shunsuke Nakashige",
     arcTagline: "Arise // Shadow Monarch Awakening",
-    quote: "Arise — razor-sharp cyan mana trails and relentless single-cut dungeon boss choreography.",
+    quote:
+      "Arise — razor-sharp cyan mana trails and relentless single-cut dungeon boss choreography.",
+    craftNote:
+      "High-contrast obsidian shadow silhouettes punctuated by electric cyan glowing eyes, sharp smear frames, and Hiroyuki Sawano’s brass-heavy kinetic percussion.",
+    keySequence: "Blood-Red Commander Igris · Dungeon Duel",
+    technicalSpec: "High-Contrast Glow Compositing + Smear Sakuga",
+    characters: ["Sung Jinwoo", "Cha Hae-In", "Igris"],
     accent: "#35bbf1",
     glow: "rgba(53, 187, 241, 0.36)",
     typeClass: "type-system",
     shaderVariant: 3,
-    bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/151807-37yfQA3ym8PA.jpg",
-    coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx151807-it355ZgzquUd.png",
+    bannerImage: "/images/anime/solo-leveling-banner.jpg",
+    coverImage: "/images/anime/solo-leveling-cover.png",
+    siteUrl: "https://anilist.co/anime/151807",
   },
   {
     id: 21,
@@ -104,20 +136,28 @@ export const EXHIBITION_WORKS_FALLBACK = [
     titleEnglish: "ONE PIECE",
     titleNative: "ワンピース",
     year: 1999,
+    season: "FALL",
     format: "TV",
     episodes: null,
+    averageScore: 87,
+    genres: ["Action", "Adventure", "Comedy", "Drama", "Fantasy"],
     studio: "Toei Animation",
     director: "Konosuke Uda",
     arcTagline: "Drums of Liberation // New World",
-    quote: "Charting the Grand Line — wild line-boil expressiveness, radiant gold horizons, and myth-making.",
+    quote:
+      "Charting the Grand Line — wild line-boil expressiveness, radiant gold horizons, and myth-making.",
+    craftNote:
+      "Toei’s modern web-gen animators embrace thick brush strokes, rubbery squash-and-stretch distortion, and explosive solar-gold impact frames across oceanic horizons.",
+    keySequence: "Wano & Egghead · Liberation Impact Frames",
+    technicalSpec: "Brush-Line Kagenashi + Expressive Squash & Stretch",
+    characters: ["Monkey D. Luffy", "Roronoa Zoro", "Nami"],
     accent: "#f5a623",
     glow: "rgba(245, 166, 35, 0.36)",
     typeClass: "type-serif-epic",
     shaderVariant: 4,
-    bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg",
-    coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg",
+    bannerImage: "/images/anime/one-piece-banner.jpg",
+    coverImage: "/images/anime/one-piece-cover.jpg",
+    siteUrl: "https://anilist.co/anime/21",
   },
   {
     id: 127230,
@@ -127,25 +167,33 @@ export const EXHIBITION_WORKS_FALLBACK = [
     titleEnglish: "Chainsaw Man",
     titleNative: "チェンソーマン",
     year: 2022,
+    season: "FALL",
     format: "TV",
     episodes: 12,
+    averageScore: 84,
+    genres: ["Action", "Drama", "Horror", "Supernatural"],
     studio: "MAPPA",
     director: "Ryu Nakayama",
     arcTagline: "Tokyo Special Division 4 // Ripcord",
-    quote: "Rev the ripcord — 35mm live-action cinema framing colliding with visceral devil carnage.",
+    quote:
+      "Rev the ripcord — 35mm live-action cinema framing colliding with visceral devil carnage.",
+    craftNote:
+      "Restrained 35mm filmic staging, natural ambient lighting, and grounded character acting that suddenly fractures into raw, high-speed chainsaw devastation.",
+    keySequence: "Eternity Devil · Unbroken Ripcord Frenzy",
+    technicalSpec: "35mm Anamorphic Framing + Subtle Film Grain LUT",
+    characters: ["Denji", "Power", "Makima"],
     accent: "#ff4838",
     glow: "rgba(255, 72, 56, 0.38)",
     typeClass: "type-avant",
     shaderVariant: 5,
-    bannerImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/banner/127230-o8IRwCGVr9KW.jpg",
-    coverImage:
-      "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx127230-DdP4vAdssLoz.png",
+    bannerImage: "/images/anime/chainsaw-man-banner.jpg",
+    coverImage: "/images/anime/chainsaw-man-cover.png",
+    siteUrl: "https://anilist.co/anime/127230",
   },
 ];
 
 const ANILIST_ENDPOINT = "https://graphql.anilist.co";
-const CACHE_KEY = "kensei_exhibition_mainstream_v1";
+const CACHE_KEY = "kensei_exhibition_mainstream_v3";
 const CACHE_TTL_MS = 1000 * 60 * 60 * 6;
 
 const BATCH_QUERY = `
@@ -160,9 +208,13 @@ query MainstreamExhibition {
 
 fragment ExhibitionFields on Media {
   id
+  season
   seasonYear
   format
   episodes
+  averageScore
+  genres
+  siteUrl
   title {
     romaji
     english
@@ -179,6 +231,13 @@ fragment ExhibitionFields on Media {
       name
     }
   }
+  characters(sort: FAVOURITES_DESC, perPage: 3) {
+    nodes {
+      name {
+        full
+      }
+    }
+  }
 }
 `;
 
@@ -190,7 +249,6 @@ function sanitizeAccentHex(hex, fallbackHex) {
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
   const l = (max + min) / 2;
-  // Keep accents vivid and bright enough for dark stage highlights
   if (l < 0.42 || max === min) return fallbackHex;
   const d = max - min;
   let h = 0;
@@ -242,18 +300,30 @@ function mergeAniListPayload(data) {
     const remote = data?.[aliases[idx]];
     if (!remote) return base;
     const accent = sanitizeAccentHex(remote.coverImage?.color, base.accent);
+    const chars =
+      Array.isArray(remote.characters?.nodes) && remote.characters.nodes.length > 0
+        ? remote.characters.nodes.map((n) => n?.name?.full).filter(Boolean)
+        : base.characters;
     return {
       ...base,
       titleEnglish: remote.title?.english || remote.title?.romaji || base.titleEnglish,
       titleNative: normalizeNativeTitle(remote.title?.native, base.titleNative),
       year: remote.seasonYear || base.year,
+      season: remote.season || base.season,
       format: remote.format || base.format,
       episodes: remote.episodes ?? base.episodes,
+      averageScore: remote.averageScore ?? base.averageScore,
+      genres:
+        Array.isArray(remote.genres) && remote.genres.length > 0 ? remote.genres : base.genres,
       studio: remote.studios?.nodes?.[0]?.name || base.studio,
+      characters: chars,
+      siteUrl: remote.siteUrl || base.siteUrl,
       accent,
       glow: hexToGlow(accent, base.glow),
-      bannerImage: remote.bannerImage || remote.coverImage?.extraLarge || base.bannerImage,
-      coverImage: remote.coverImage?.extraLarge || remote.coverImage?.large || base.coverImage,
+      bannerImage: base.bannerImage,
+      coverImage: base.coverImage,
+      remoteBannerImage: remote.bannerImage || remote.coverImage?.extraLarge || null,
+      remoteCoverImage: remote.coverImage?.extraLarge || remote.coverImage?.large || null,
     };
   });
 }
@@ -263,7 +333,11 @@ export async function fetchExhibitionWorks(signal) {
     const cachedRaw = localStorage.getItem(CACHE_KEY);
     if (cachedRaw) {
       const cached = JSON.parse(cachedRaw);
-      if (cached?.timestamp && Date.now() - cached.timestamp < CACHE_TTL_MS && Array.isArray(cached.works)) {
+      if (
+        cached?.timestamp &&
+        Date.now() - cached.timestamp < CACHE_TTL_MS &&
+        Array.isArray(cached.works)
+      ) {
         return { works: cached.works, source: "cache" };
       }
     }
