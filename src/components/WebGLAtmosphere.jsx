@@ -34,41 +34,84 @@ const FRAGMENT_SHADER = `
     );
   }
 
-  // Soft glowing drifting embers / spirit particles
-  float particleLayer(vec2 uv, float scale, vec2 drift, float seed) {
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    for (int i = 0; i < 4; i++) {
+      v += a * noise(p);
+      p *= 2.03;
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  float sparks(vec2 uv, float scale, vec2 drift, float seed, float size) {
     vec2 p = uv * scale + drift;
     vec2 id = floor(p);
     vec2 f = fract(p) - 0.5;
     float h = hash(id + seed);
-    if (h < 0.72) return 0.0;
-    vec2 offset = vec2(hash(id * 1.7 + seed) - 0.5, hash(id * 2.3 + seed) - 0.5) * 0.65;
+    if (h < 0.70) return 0.0;
+    vec2 offset = vec2(hash(id * 1.9 + seed) - 0.5, hash(id * 2.7 + seed) - 0.5) * 0.65;
     float d = length(f - offset);
-    float pulse = 0.65 + 0.35 * sin(uTime * 1.6 + h * 12.0);
-    return smoothstep(0.14, 0.0, d) * pulse * (h - 0.7) * 3.0;
+    float twinkle = 0.55 + 0.45 * sin(uTime * 2.6 + h * 18.0);
+    return smoothstep(size, 0.0, d) * twinkle * (h - 0.68) * 3.4;
   }
 
   void main() {
     float aspect = uResolution.x / max(uResolution.y, 1.0);
     vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
     vec2 ptr = (uPointer - 0.5) * vec2(aspect, 1.0);
+    float ptrDist = length(p - ptr);
+    float ptrGlow = exp(-ptrDist * 2.1) * 0.30;
 
-    float ptrGlow = exp(-length(p - ptr) * 2.4) * 0.24;
+    float effect = 0.0;
+    int mode = int(uVariant + 0.5);
 
-    // Direction shifts subtly per world variant (rising embers, horizontal wind, surging aura)
-    float speed = 0.28 + mod(uVariant, 3.0) * 0.08;
-    vec2 flowA = vec2(sin(uTime * 0.2) * 0.35, -uTime * speed);
-    vec2 flowB = vec2(-uTime * (speed * 0.45), -uTime * (speed * 0.7));
+    if (mode == 0) {
+      // Demon Slayer: Rising Hinokami Kagura flame ribbons & embers
+      float swirl = fbm(vec2(p.x * 2.2 + sin(p.y * 3.0 - uTime * 0.9) * 0.35, p.y * 2.4 - uTime * 0.55));
+      float ribbon = smoothstep(0.46, 0.86, swirl) * 0.42;
+      float embers = sparks(p, 8.0, vec2(sin(uTime * 0.4) * 0.4, -uTime * 0.65), 11.0, 0.14);
+      embers += sparks(p, 15.0, vec2(-uTime * 0.25, -uTime * 1.05), 31.0, 0.12) * 0.75;
+      effect = ribbon + embers * 0.75;
+    } else if (mode == 1) {
+      // Attack on Titan: Sweeping Rumbling steam storm & amber shockwave diagonals
+      vec2 rot = vec2(p.x * 0.8 + p.y * 0.6, -p.x * 0.6 + p.y * 0.8);
+      float storm = fbm(rot * 2.6 + vec2(-uTime * 0.45, uTime * 0.2));
+      float ash = sparks(rot, 10.0, vec2(-uTime * 0.85, uTime * 0.25), 19.0, 0.13);
+      float flare = smoothstep(0.55, 0.95, storm) * 0.36;
+      effect = flare + ash * 0.7;
+    } else if (mode == 2) {
+      // Jujutsu Kaisen: Concentric Domain Expansion cursed pulse rings
+      float ringWave = sin(ptrDist * 16.0 - uTime * 3.2) * 0.5 + 0.5;
+      float rings = pow(ringWave, 5.0) * exp(-ptrDist * 1.35) * 0.55;
+      float curse = fbm(p * 3.1 + vec2(uTime * 0.22, -uTime * 0.28));
+      float motes = sparks(p, 11.0, vec2(0.0, -uTime * 0.35), 43.0, 0.15);
+      effect = rings + smoothstep(0.52, 0.92, curse) * 0.26 + motes * 0.65;
+    } else if (mode == 3) {
+      // Solo Leveling: Vertical Shadow Monarch cyan mana streaks
+      float streakNoise = noise(vec2(p.x * 18.0, p.y * 1.2 - uTime * 1.6));
+      float streaks = pow(streakNoise, 3.2) * 0.48;
+      float arise = sparks(p, 12.0, vec2(0.0, -uTime * 1.25), 67.0, 0.11);
+      effect = streaks + arise * 0.85;
+    } else if (mode == 4) {
+      // One Piece: Radiant Gear 5 sunbeams & Grand Line sea mist
+      float angle = atan(p.y - 0.15, p.x - 0.35);
+      float rays = pow(0.5 + 0.5 * sin(angle * 7.0 + uTime * 0.55), 3.0) * 0.28;
+      float mist = fbm(p * 2.2 + vec2(-uTime * 0.35, sin(uTime * 0.4) * 0.15));
+      float goldDust = sparks(p, 9.0, vec2(-uTime * 0.5, -uTime * 0.3), 89.0, 0.14);
+      effect = rays + smoothstep(0.5, 0.9, mist) * 0.24 + goldDust * 0.7;
+    } else {
+      // Chainsaw Man: Kinetic ripcord diagonal slashes & blood-orange sparks
+      vec2 slashUv = vec2(p.x * 0.7 - p.y * 0.7, p.x * 0.7 + p.y * 0.7);
+      float slash = pow(0.5 + 0.5 * sin(slashUv.y * 22.0 - uTime * 4.5), 8.0) * 0.26;
+      float chaos = fbm(p * 3.8 + vec2(uTime * 0.5, uTime * 0.35));
+      float ripSparks = sparks(slashUv, 13.0, vec2(-uTime * 1.4, 0.0), 103.0, 0.12);
+      effect = slash + smoothstep(0.58, 0.94, chaos) * 0.28 + ripSparks * 0.9;
+    }
 
-    float sparks = particleLayer(p, 7.5, flowA, 11.0 + uVariant);
-    sparks += particleLayer(p, 13.0, flowB, 47.0 + uVariant) * 0.65;
-
-    // Subtle atmospheric ribbon wave
-    float wave = noise(p * 2.4 + vec2(uTime * 0.14, -uTime * 0.09));
-    float aura = smoothstep(0.55, 0.92, wave) * 0.14;
-
-    float intensity = clamp(sparks * 0.62 + ptrGlow + aura, 0.0, 0.78);
+    float intensity = clamp(effect + ptrGlow, 0.0, 0.88);
     vec3 col = uAccent * intensity;
-
     gl_FragColor = vec4(col, intensity);
   }
 `;
@@ -147,7 +190,7 @@ export default function WebGLAtmosphere({
           (container.clientHeight || window.innerHeight) * cappedDpr
         ),
       },
-      uPointer: { value: new THREE.Vector2(0.65, 0.55) },
+      uPointer: { value: new THREE.Vector2(0.68, 0.52) },
       uAccent: { value: targetAccentRef.current.clone() },
       uVariant: { value: variantRef.current },
     };
@@ -164,7 +207,7 @@ export default function WebGLAtmosphere({
     const mesh = new THREE.Mesh(geometry, material);
     scene.add(mesh);
 
-    const targetPointer = new THREE.Vector2(0.65, 0.55);
+    const targetPointer = new THREE.Vector2(0.68, 0.52);
     const finePointer =
       window.matchMedia("(pointer: fine)").matches && window.innerWidth >= 1024;
 
@@ -209,8 +252,8 @@ export default function WebGLAtmosphere({
       if (!isVisible) return;
 
       uniforms.uTime.value += dt;
-      uniforms.uPointer.value.lerp(targetPointer, 0.06);
-      uniforms.uAccent.value.lerp(targetAccentRef.current, 0.08);
+      uniforms.uPointer.value.lerp(targetPointer, 0.08);
+      uniforms.uAccent.value.lerp(targetAccentRef.current, 0.1);
       uniforms.uVariant.value = variantRef.current;
       renderer.render(scene, camera);
     };
@@ -242,9 +285,9 @@ export default function WebGLAtmosphere({
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
         style={{
-          backgroundImage: `radial-gradient(circle at 75% 30%, ${accentHex}29, transparent 52%)`,
+          backgroundImage: `radial-gradient(circle at 75% 32%, ${accentHex}29, transparent 52%)`,
         }}
       />
     );

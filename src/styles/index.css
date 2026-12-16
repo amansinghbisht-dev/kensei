@@ -58,7 +58,30 @@ body {
   letter-spacing: -0.025em;
 }
 
-/* Tactile button press per emil-design-eng */
+/* Continuous subtle background cinema breathe */
+@keyframes cinemaBreathe {
+  0% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+}
+
+.cinema-breathe {
+  animation: cinemaBreathe 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.reduced-motion .cinema-breathe {
+  animation: none !important;
+  transform: scale(1.02) !important;
+}
+
+/* Tactile button press & kinetic CTA sweep per emil-design-eng */
 .btn-tactile {
   transition:
     transform 160ms var(--ease-out),
@@ -69,16 +92,62 @@ body {
 }
 
 .btn-tactile:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
+}
+
+.cta-sweep {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+}
+
+.cta-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.22);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 260ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .cta-sweep:hover::before {
+    clip-path: inset(0 0 0 0);
+  }
+  .cta-sweep:hover .cta-arrow {
+    transform: translateX(4px);
+  }
   .keyart-zoom {
     transition: transform 420ms var(--ease-out);
   }
   .keyart-frame:hover .keyart-zoom {
-    transform: scale(1.03);
+    transform: scale(1.035);
   }
+}
+
+.cta-sweep:active {
+  transform: scale(0.96);
+}
+
+.cta-arrow {
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Sliding active indicator for 6 anime tabs */
+.tab-slider-indicator {
+  transition:
+    transform 280ms var(--ease-out),
+    width 280ms var(--ease-out),
+    height 280ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    box-shadow 240ms var(--ease-out);
+  will-change: transform, width, height;
+}
+
+.poster-perspective {
+  perspective: 1100px;
 }
 
 @media (prefers-reduced-motion: reduce) {
