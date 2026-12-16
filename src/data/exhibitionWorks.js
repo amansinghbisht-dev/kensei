@@ -3,6 +3,8 @@
  * with localStorage caching and verified offline fallback.
  */
 
+const BASE_URL = import.meta.env.BASE_URL || "/";
+
 export const EXHIBITION_WORKS_FALLBACK = [
   {
     id: 101922,
@@ -31,8 +33,8 @@ export const EXHIBITION_WORKS_FALLBACK = [
     glow: "rgba(245, 158, 108, 0.34)",
     typeClass: "type-serif-epic",
     shaderVariant: 0,
-    bannerImage: "/images/anime/demon-slayer-banner.jpg",
-    coverImage: "/images/anime/demon-slayer-cover.jpg",
+    bannerImage: `${BASE_URL}images/anime/demon-slayer-banner.jpg`,
+    coverImage: `${BASE_URL}images/anime/demon-slayer-cover.jpg`,
     siteUrl: "https://anilist.co/anime/101922",
   },
   {
@@ -62,8 +64,8 @@ export const EXHIBITION_WORKS_FALLBACK = [
     glow: "rgba(241, 161, 67, 0.34)",
     typeClass: "type-monumental",
     shaderVariant: 1,
-    bannerImage: "/images/anime/attack-on-titan-banner.jpg",
-    coverImage: "/images/anime/attack-on-titan-cover.jpg",
+    bannerImage: `${BASE_URL}images/anime/attack-on-titan-banner.jpg`,
+    coverImage: `${BASE_URL}images/anime/attack-on-titan-cover.jpg`,
     siteUrl: "https://anilist.co/anime/16498",
   },
   {
@@ -93,8 +95,8 @@ export const EXHIBITION_WORKS_FALLBACK = [
     glow: "rgba(239, 71, 71, 0.36)",
     typeClass: "type-avant",
     shaderVariant: 2,
-    bannerImage: "/images/anime/jujutsu-kaisen-banner.jpg",
-    coverImage: "/images/anime/jujutsu-kaisen-cover.jpg",
+    bannerImage: `${BASE_URL}images/anime/jujutsu-kaisen-banner.jpg`,
+    coverImage: `${BASE_URL}images/anime/jujutsu-kaisen-cover.jpg`,
     siteUrl: "https://anilist.co/anime/113415",
   },
   {
@@ -124,8 +126,8 @@ export const EXHIBITION_WORKS_FALLBACK = [
     glow: "rgba(53, 187, 241, 0.36)",
     typeClass: "type-system",
     shaderVariant: 3,
-    bannerImage: "/images/anime/solo-leveling-banner.jpg",
-    coverImage: "/images/anime/solo-leveling-cover.png",
+    bannerImage: `${BASE_URL}images/anime/solo-leveling-banner.jpg`,
+    coverImage: `${BASE_URL}images/anime/solo-leveling-cover.png`,
     siteUrl: "https://anilist.co/anime/151807",
   },
   {
@@ -155,8 +157,8 @@ export const EXHIBITION_WORKS_FALLBACK = [
     glow: "rgba(245, 166, 35, 0.36)",
     typeClass: "type-serif-epic",
     shaderVariant: 4,
-    bannerImage: "/images/anime/one-piece-banner.jpg",
-    coverImage: "/images/anime/one-piece-cover.jpg",
+    bannerImage: `${BASE_URL}images/anime/one-piece-banner.jpg`,
+    coverImage: `${BASE_URL}images/anime/one-piece-cover.jpg`,
     siteUrl: "https://anilist.co/anime/21",
   },
   {
@@ -186,8 +188,8 @@ export const EXHIBITION_WORKS_FALLBACK = [
     glow: "rgba(255, 72, 56, 0.38)",
     typeClass: "type-avant",
     shaderVariant: 5,
-    bannerImage: "/images/anime/chainsaw-man-banner.jpg",
-    coverImage: "/images/anime/chainsaw-man-cover.png",
+    bannerImage: `${BASE_URL}images/anime/chainsaw-man-banner.jpg`,
+    coverImage: `${BASE_URL}images/anime/chainsaw-man-cover.png`,
     siteUrl: "https://anilist.co/anime/127230",
   },
 ];
